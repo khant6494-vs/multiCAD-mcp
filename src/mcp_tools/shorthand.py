@@ -11,6 +11,8 @@ Examples:
     line|0,0|10,10|red|walls
     circle|5,5|3|blue
     rect|0,0|20,15
+
+Modified in this fork; see NOTICE.
 """
 
 import json
@@ -263,6 +265,12 @@ ENTITY_OP_FIELDS: Dict[str, FieldList] = {
     "delete": [
         ("handles", True, None),
     ],
+    "trim": [("handle", True, None), ("cutters", True, None), ("pick", True, None)],
+    "extend": [("handle", True, None), ("boundary", True, None), ("near", False, None)],
+    "break": [("handle", True, None), ("p1", True, None), ("p2", True, None)],
+    "offset": [("handle", True, None), ("dist", True, None)],
+    "info": [("handles", True, None)],
+    "command": [("text", True, None)],
 }
 
 

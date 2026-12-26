@@ -11,7 +11,7 @@
 | `manage_blocks` | list, info, insert, create, get_attrs, set_attrs | Blocks |
 | `manage_layers` | create, delete, rename, on, off, set_color, is_on, list, info | Layers |
 | `manage_files` | save, new, close, list, switch | Files |
-| `manage_entities` | select, move, rotate, scale, set_color, set_layer, set_color_bylayer, copy, paste, delete | Entities |
+| `manage_entities` | select, move, rotate, scale, set_color, set_layer, set_color_bylayer, copy, paste, delete, trim, extend, break, offset, info, command | Entities |
 | `export_data` | scope=all/selected, format=json/excel | Export |
 
 ---
@@ -132,6 +132,12 @@ set_color_bylayer|handles    → set_color_bylayer|A1,B2
 copy|handles                 → copy|A1,B2
 paste|base_point             → paste|100,200
 delete|handles               → delete|A1,B2
+trim|line|cutters|pick       → trim|A1|B2,C3|50,0       (lines only; removes the piece at pick)
+extend|line|boundary|near    → extend|A1|B2|100,0       (lines only; near is optional)
+break|line|p1|p2             → break|A1|10,0|20,0       (lines only; removes the span)
+offset|handle|dist           → offset|A1|150            (the sign picks the side)
+info|handles                 → info|A1,B2               (type, layer, geometry)
+command|text                 → command|_REGEN           (raw CAD command line; \n = Enter)
 ```
 
 **`by`:** `color` | `layer` | `type`

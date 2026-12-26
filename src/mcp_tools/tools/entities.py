@@ -13,6 +13,8 @@ SHORTHAND FORMAT (one per line):
     set_layer|handles|layer       → set_layer|A1|walls
     copy|handles                  → copy|A1,B2
     delete|handles                → delete|A1,B2
+
+Modified in this fork; see NOTICE.
 """
 
 import json
@@ -30,6 +32,7 @@ from core.models import (
 from mcp_tools.decorators import cad_tool, get_current_adapter
 from mcp_tools.helpers import parse_handles
 from mcp_tools.shorthand import parse_entity_ops_input
+from mcp_tools.tools import edit_ops
 
 logger = logging.getLogger(__name__)
 
@@ -312,6 +315,12 @@ ENTITY_DISPATCH: Dict[str, Tuple[Callable, List[str]]] = {
     "copy": (_copy, ["handles"]),
     "paste": (_paste, ["base_point"]),
     "delete": (_delete, ["handles"]),
+    "trim": (edit_ops.trim, ["handle", "cutters", "pick"]),
+    "extend": (edit_ops.extend, ["handle", "boundary"]),
+    "break": (edit_ops.break_line, ["handle", "p1", "p2"]),
+    "offset": (edit_ops.offset, ["handle", "dist"]),
+    "info": (edit_ops.info, ["handles"]),
+    "command": (edit_ops.command, ["text"]),
 }
 
 
@@ -360,6 +369,12 @@ def register_entity_tools(mcp):
                 copy|handles                  → copy|A1,B2
                 paste|base_point              → paste|100,200
                 delete|handles                → delete|A1,B2
+                trim|line|cutters|pick_x,y    → trim|A1|B2,C3|50,0   (removes piece of line at pick)
+                extend|line|boundary|near_x,y → extend|A1|B2|100,0   (extends end nearest point)
+                break|line|x1,y1|x2,y2        → break|A1|10,0|20,0   (removes span between points)
+                offset|handle|distance        → offset|A1|150        (sign picks side)
+                info|handles                  → info|A1,B2           (type, layer, geometry)
+                command|text                  → command|_FILLET\\n... (raw command line; \\n = Enter)
 
                 "handles" = comma-separated entity handles (e.g. "A1B2,C3D4")
                 "by" = "color", "layer", or "type"
