@@ -4,12 +4,14 @@
 
 Controla tus aplicaciones CAD con tu asistente de IA a través del Protocolo de Contexto de Modelo (MCP).
 
-[![Documentación](https://img.shields.io/badge/docs-mkdocs--material-blue?logo=readthedocs)](https://AnCode666.github.io/multiCAD-mcp/)
-[![Licencia](https://img.shields.io/github/license/AnCode666/multiCAD-mcp)](LICENSE)
+[![Documentación](https://img.shields.io/badge/docs-mkdocs--material-blue?logo=readthedocs)](docs/README.md)
+[![Licencia](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-FastMCP%202.0-green)](https://github.com/jlowin/fastmcp)
 
-**Documentación**: https://AnCode666.github.io/multiCAD-mcp/
+**Documentación**: [docs/README.md](docs/README.md)
+
+> **Versión independiente (fork).** Basada en [multiCAD-mcp](https://github.com/AnCode666/multiCAD-mcp) de AnCode666, SVF-GFA y JardiMargalefAgusti (Apache-2.0). Consulte [NOTICE](NOTICE). No está afiliada a los autores originales.
 
 ## ¿Qué es multiCAD-mcp?
 
@@ -44,7 +46,7 @@ Inicio rápido:
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
 # Clonar
-git clone https://github.com/AnCode666/multiCAD-mcp.git
+git clone https://github.com/khant6494-vs/multiCAD-mcp.git
 cd multiCAD-mcp
 uv sync --dev
 uv run python -m pip install --upgrade pywin32

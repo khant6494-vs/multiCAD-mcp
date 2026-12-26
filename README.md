@@ -2,12 +2,12 @@
 
 Control your CAD applications with your AI assistant through the Model Context Protocol (MCP).
 
-[![Documentation](https://img.shields.io/badge/docs-mkdocs--material-blue?logo=readthedocs)](https://AnCode666.github.io/multiCAD-mcp/)
-[![License](https://img.shields.io/github/license/AnCode666/multiCAD-mcp)](LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-mkdocs--material-blue?logo=readthedocs)](docs/README.md)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-FastMCP%202.0-green)](https://github.com/jlowin/fastmcp)
 
-**Documentation**: https://AnCode666.github.io/multiCAD-mcp/
+**Documentation**: [docs/README.md](docs/README.md)
 
 > **Independent fork.** Based on [multiCAD-mcp](https://github.com/AnCode666/multiCAD-mcp) by AnCode666, SVF-GFA and JardiMargalefAgusti (Apache-2.0). All credit for the original design and most of the code is theirs. This fork adds trim, extend, break, offset, info and raw command operations, and a fast startup for slow or busy PCs. See [NOTICE](NOTICE) for the full list. It is not affiliated with the original authors.
 
@@ -44,7 +44,7 @@ Quick start:
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
 # Clone
-git clone https://github.com/AnCode666/multiCAD-mcp.git
+git clone https://github.com/khant6494-vs/multiCAD-mcp.git
 cd multiCAD-mcp
 uv sync --dev
 uv run python -m pip install --upgrade pywin32

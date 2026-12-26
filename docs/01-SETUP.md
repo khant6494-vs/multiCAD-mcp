@@ -22,7 +22,7 @@ For other methods or platforms, see the [official uv installation guide](https:/
 
 ```powershell
 # Clone
-git clone https://github.com/AnCode666/multiCAD-mcp.git
+git clone https://github.com/khant6494-vs/multiCAD-mcp.git
 cd multiCAD-mcp
 
 # Install dependencies (creates .venv automatically)
@@ -100,7 +100,7 @@ npx -y @modelcontextprotocol/inspector uv run python src/server.py  # MCP Inspec
 ## Git Workflow
 
 ### Repository
-**URL**: https://github.com/AnCode666/multiCAD-mcp
+**URL**: https://github.com/khant6494-vs/multiCAD-mcp
 
 ### Branch Naming
 - `feature/<description>` - New features

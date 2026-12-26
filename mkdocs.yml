@@ -1,8 +1,7 @@
 site_name: multiCAD-mcp
 site_description: MCP server for natural language control of CAD applications (AutoCAD, ZWCAD, GstarCAD, BricsCAD) via Windows COM
-site_url: https://ancode666.github.io/multiCAD-mcp
-repo_url: https://github.com/ancode666/multiCAD-mcp
-repo_name: AnCode666/multiCAD-mcp
+repo_url: https://github.com/khant6494-vs/multiCAD-mcp
+repo_name: khant6494-vs/multiCAD-mcp
 copyright: Apache-2.0
 
 theme:
