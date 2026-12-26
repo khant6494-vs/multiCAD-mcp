@@ -122,7 +122,7 @@ Edit `src/config.json` to customize:
   },
   "output": {
     "directory": "~/Documents/multiCAD Exports",
-    "allow_arbitrary_paths": true
+    "allow_arbitrary_paths": false
   }
 }
 ```
@@ -135,7 +135,12 @@ Edit `src/config.json` to customize:
 - **`dashboard.port`**: Web dashboard port (default: 8888)
 - **`open_dashboard`**: [host, port] — open web dashboard in browser (default from config.json: 8888)
 - **`output.directory`**: Default directory for saved drawings and exports
-- **`output.allow_arbitrary_paths`**: Set to `true` to allow saving files to any absolute path on the system, bypassing path-traversal prevention checks.
+- **`output.allow_arbitrary_paths`**: Set to `true` to allow saving files to any absolute path on the system, bypassing path-traversal prevention checks. Off by default in this fork.
+
+## Safety
+
+> [!WARNING]
+> The `command` operation in `manage_entities` sends raw text to your CAD command line. It can run anything you could type there, including commands that delete objects, overwrite files, load scripts or start other programs, and the save-folder limit does not apply to it. Read each `command` request before you approve it, and work on a copy of important drawings.
 
 ## Troubleshooting
 

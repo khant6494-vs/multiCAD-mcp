@@ -124,7 +124,7 @@ Edita `src/config.json` para personalizar:
   },
   "output": {
     "directory": "~/Documents/multiCAD Exports",
-    "allow_arbitrary_paths": true
+    "allow_arbitrary_paths": false
   }
 }
 ```
@@ -137,7 +137,12 @@ Edita `src/config.json` para personalizar:
 - **`dashboard.port`**: Puerto del panel web (predeterminado: 8888)
 - **`open_dashboard`**: [host, port] — abre el panel web en el navegador (predeterminado desde config.json: 8888)
 - **`output.directory`**: Directorio predeterminado para dibujos guardados y exportaciones
-- **`output.allow_arbitrary_paths`**: Establece `true` para permitir guardar archivos en cualquier ruta absoluta del sistema, omitiendo las comprobaciones de prevención de travesía de rutas.
+- **`output.allow_arbitrary_paths`**: Establece `true` para permitir guardar archivos en cualquier ruta absoluta del sistema, omitiendo las comprobaciones de prevención de travesía de rutas. Desactivado por defecto en esta versión.
+
+## Seguridad
+
+> [!WARNING]
+> La operación `command` de `manage_entities` envía texto directamente a la línea de comandos del CAD. Puede ejecutar cualquier cosa que usted podría escribir allí, incluso borrar objetos, sobrescribir archivos, cargar scripts o iniciar otros programas, y el límite de carpeta de guardado no se le aplica. Revise cada solicitud antes de aprobarla y trabaje con una copia de los dibujos importantes.
 
 ## Solución de Problemas
 

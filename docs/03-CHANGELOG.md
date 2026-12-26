@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Fast startup**: `server.py` now answers the MCP handshake at once from `src/handshake.json` while the real server loads, so clients no longer time out on slow or busy PCs. Use `server.py --direct` to bypass it.
 - `NOTICE` file crediting the original project.
 
+### Security
+
+- `allow_arbitrary_paths` is now `false` in `src/config.json`, so files are saved only inside the output directory.
+- Added a README warning about the raw `command` operation.
+
 ---
 
 ## [0.2.1] - 2026-06-27

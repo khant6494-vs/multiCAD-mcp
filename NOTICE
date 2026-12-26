@@ -14,6 +14,7 @@ Changes made in this fork (December 2026):
   command operations
 - src/mcp_tools/tools/entities.py, src/mcp_tools/shorthand.py: register them
 - src/launcher.py, src/handshake.json (new), src/server.py: fast startup
+- src/config.json: saving outside the output directory is off by default
 - Documentation and tests for the above
 
 This fork is not affiliated with or endorsed by the original authors.
