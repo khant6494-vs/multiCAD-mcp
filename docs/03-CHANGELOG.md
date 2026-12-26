@@ -5,6 +5,16 @@ All notable changes to multiCAD-mcp will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - independent fork
+
+### Added
+
+- **Edit operations** in `manage_entities`: `trim`, `extend`, `break`, `offset`, `info` and `command`.
+- **Fast startup**: `server.py` now answers the MCP handshake at once from `src/handshake.json` while the real server loads, so clients no longer time out on slow or busy PCs. Use `server.py --direct` to bypass it.
+- `NOTICE` file crediting the original project.
+
+---
+
 ## [0.2.1] - 2026-06-27
 
 ### Added

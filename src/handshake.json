@@ -1,0 +1,271 @@
+{
+ "initialize": {
+  "capabilities": {
+   "experimental": {},
+   "extensions": {
+    "io.modelcontextprotocol/ui": {}
+   },
+   "prompts": {
+    "listChanged": false
+   },
+   "resources": {
+    "listChanged": false,
+    "subscribe": false
+   },
+   "tools": {
+    "listChanged": true
+   }
+  },
+  "serverInfo": {
+   "name": "multiCAD-MCP",
+   "version": "3.1.0"
+  }
+ },
+ "prompts/list": {
+  "prompts": []
+ },
+ "resources/list": {
+  "resources": []
+ },
+ "tools/list": {
+  "tools": [
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     }
+    },
+    "description": "Manage CAD session: connection, view, and history operations.\n\nArgs:\n    operations: JSON array of operations. Each object must include\n                an \"action\" field.\n\n        Supported actions and their fields:\n\n        Connection:\n        - connect:        (no fields) \u2014 launches and connects to auto-detected CAD\n        - disconnect:     (no fields) \u2014 disconnects from CAD\n        - status:         (no fields) \u2014 shows connection status\n        - list_supported: (no fields) \u2014 lists available CAD applications\n        - check_running:  (no fields) \u2014 checks for running CAD without launching\n\n        View:\n        - zoom_extents:   (no fields) \u2014 zoom to show all entities\n        - screenshot:     (no fields) \u2014 capture window screenshot (includes UI chrome)\n        - export_view:    (no fields) \u2014 export view using internal rendering (pure drawing, works when window is obscured)\n\n        History:\n        - undo:           [count] (default count: 1)\n        - redo:           [count] (default count: 1)\n\n        Dashboard:\n        - open_dashboard: [host, port] \u2014 open web dashboard in browser (default from config.json)\n\n        Example:\n        [\n            {\"action\": \"connect\"},\n            {\"action\": \"zoom_extents\"},\n            {\"action\": \"undo\", \"count\": 3}\n        ]\n\n        Operations execute sequentially.\n\nReturns:\n    JSON result with per-operation status",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "operations": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "operations"
+     ],
+     "type": "object"
+    },
+    "name": "manage_session",
+    "outputSchema": {
+     "properties": {
+      "result": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "type": "object",
+     "x-fastmcp-wrap-result": true
+    }
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     }
+    },
+    "description": "Draw multiple entities of any type in a single operation.\n\nArgs:\n    entities: Entity specifications in SHORTHAND format (one per line):\n\n        line|start|end|color|layer                    \u2192 line|0,0|10,10|red|walls\n        circle|center|radius|color                    \u2192 circle|5,5|3|blue\n        rect|corner1|corner2|color                    \u2192 rect|0,0|20,15\n        text|pos|text|height|color                    \u2192 text|5,5|Hello|2.5\n        arc|center|radius|start|end                   \u2192 arc|0,0|5|0|90\n        polyline|points(;)|closed|color               \u2192 polyline|0,0;10,10;20,0|closed\n        spline|points(;)|closed|color                 \u2192 spline|0,0;5,10;10,0\n        dimension|start|end|color                     \u2192 dimension|0,0|10,0\n        leader|puntos|texto|altura|color|capa         \u2192 leader|0,0;10,10|Mi nota|2.5|red\n        leader|grupo1~~grupo2~~...|texto|altura|color \u2192 leader|0,0;10,10~~0,0;-10,10|Nota\n        table|ins|rows|cols|row_h|col_w|title|headers|data \u2192 table|0,0|4|3|3|15|Precios|Item;Cant;Val|Acero;10;150~~Mano;5;120\n\n        DEFAULTS: color=white, layer=0\n\n        Example:\n            line|0,0|100,0|red|walls\n            line|100,0|100,80|red|walls\n            circle|50,40|10|blue\n            text|50,40|Center|2.5|white\n            leader|50,40;60,50|Dimension|2.5|blue\n            leader|0,0;10,10~~20,0;10,10|Converging Arrows|2.5|red\n            table|0,0|4|3|3|15|Precios|Item;Cant;Val|Acero;10;150~~Pintura;5;50\n\n        IMPORTANT for Leaders:\n        - Always creates an MLeader entity.\n        - Format: `leader|group1~~group2|text...`\n        - Each group is a list of points: `arrow_start;...;text_attach_point`\n        - To create multiple arrows pointing to the SAME text, ensure the LAST point\n          of every group is the SAME (the text position).\n\n        IMPORTANT for Tables:\n        - Creates a native AutoCAD table entity.\n        - Row 0 is the Title. Row 1 contains column Headers. Row 2 and onwards are Data rows.\n        - Headers: Semicolon-separated values for the columns.\n        - Data: Rows separated by double tildes `~~`, and cell values within each row separated by semicolons `;`.\n\n        Example of Multi-Arrow Leader (Converging):\n            `leader|10,10;50,50~~10,90;50,50|Label`\n            -> Arrow 1 starts at 10,10\n            -> Arrow 2 starts at 10,90\n            -> Both converge at 50,50 (where text \"Label\" is placed)\n\n        Coordinates: \"x,y\" or \"x,y,z\"\n        Points within group: semicolon-separated \"10,10;50,50\"\n        Multiple groups: double-tilde separated \"g1~~g2\"\n\n        JSON format also supported for backwards compatibility.\n\nReturns:\n    JSON result with per-entity status and created handles",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "entities": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "entities"
+     ],
+     "type": "object"
+    },
+    "name": "draw_entities",
+    "outputSchema": {
+     "properties": {
+      "result": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "type": "object",
+     "x-fastmcp-wrap-result": true
+    }
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     }
+    },
+    "description": "Manage layers: create, modify, query, or change visibility.\n\nArgs:\n    operations: Operations in SHORTHAND format (one per line):\n\n        create|name|color|lineweight  \u2192 create|walls|red|50\n        delete|name                   \u2192 delete|temp\n        rename|old|new                \u2192 rename|Layer1|furniture\n        on|names(,sep)                \u2192 on|walls,doors\n        off|names(,sep)               \u2192 off|Defpoints\n        set_color|name|color          \u2192 set_color|0|white\n        is_on|name                    \u2192 is_on|walls\n        list                          \u2192 list\n        info                          \u2192 info\n\n        DEFAULTS: color=white, lineweight=25\n\n        Example:\n            create|walls|red\n            create|doors|blue\n            off|Defpoints,notes\n            set_color|0|white\n\n        JSON format also supported for backwards compatibility.\n\n\n\nReturns:\n    JSON result with per-operation status",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "operations": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "operations"
+     ],
+     "type": "object"
+    },
+    "name": "manage_layers",
+    "outputSchema": {
+     "properties": {
+      "result": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "type": "object",
+     "x-fastmcp-wrap-result": true
+    }
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     }
+    },
+    "description": "Manage drawing files with one or more operations in a single call.\n\nArgs:\n    operations: Operations in SHORTHAND format (one per line):\n\n        save|path_or_filename|format  \u2192 save|/path/to/file.dwg\n        save|filename                 \u2192 save|backup.dwg\n        new                           \u2192 new\n        close|save_changes            \u2192 close|true\n        list                          \u2192 list\n        switch|drawing_name           \u2192 switch|floor_plan.dwg\n\n        \"format\" = \"dwg\" (default), \"dxf\", \"pdf\"\n        \"save_changes\" = true/false (default: false)\n\n        Example:\n            save|backup.dwg\n            new\n            switch|floor_plan.dwg\n\n        JSON format also supported for backwards compatibility.\n\n\n\nReturns:\n    JSON result with per-operation status",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "operations": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "operations"
+     ],
+     "type": "object"
+    },
+    "name": "manage_files",
+    "outputSchema": {
+     "properties": {
+      "result": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "type": "object",
+     "x-fastmcp-wrap-result": true
+    }
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     }
+    },
+    "description": "Manage entities: select, transform, restyle, copy/paste.\n\nArgs:\n    operations: Operations in SHORTHAND format (one per line):\n\n        select|by|value               \u2192 select|layer|walls\n        move|handles|offset_x|offset_y \u2192 move|A1,B2|10|5\n        rotate|handles|angle|cx|cy    \u2192 rotate|A1|45|0|0\n        scale|handles|factor|cx|cy    \u2192 scale|A1|2.0|0|0\n        set_color|handles|color       \u2192 set_color|A1,B2|red\n        set_layer|handles|layer       \u2192 set_layer|A1|walls\n        set_color_bylayer|handles     \u2192 set_color_bylayer|A1,B2\n        copy|handles                  \u2192 copy|A1,B2\n        paste|base_point              \u2192 paste|100,200\n        delete|handles                \u2192 delete|A1,B2\n        trim|line|cutters|pick_x,y    \u2192 trim|A1|B2,C3|50,0   (removes piece of line at pick)\n        extend|line|boundary|near_x,y \u2192 extend|A1|B2|100,0   (extends end nearest point)\n        break|line|x1,y1|x2,y2        \u2192 break|A1|10,0|20,0   (removes span between points)\n        offset|handle|distance        \u2192 offset|A1|150        (sign picks side)\n        info|handles                  \u2192 info|A1,B2           (type, layer, geometry)\n        command|text                  \u2192 command|_FILLET\\n... (raw command line; \\n = Enter)\n\n        \"handles\" = comma-separated entity handles (e.g. \"A1B2,C3D4\")\n        \"by\" = \"color\", \"layer\", or \"type\"\n\n        Example:\n            select|layer|walls\n            move|A1B2,C3D4|10|5\n            set_color|A1B2,C3D4|red\n\n        JSON format also supported for backwards compatibility.\n\n\n\nReturns:\n    JSON result with per-operation status",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "operations": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "operations"
+     ],
+     "type": "object"
+    },
+    "name": "manage_entities",
+    "outputSchema": {
+     "properties": {
+      "result": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "type": "object",
+     "x-fastmcp-wrap-result": true
+    }
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     }
+    },
+    "description": "Manage blocks: create, insert, list, query, and manage attributes.\n\nArgs:\n    operations: Operations in SHORTHAND format (one per line):\n\n        list                                          \u2192 list\n        info|block_name|include                       \u2192 info|Door|both\n        insert|name|point|scale|rotation|layer|color  \u2192 insert|Door|10,20|1.5|90|walls|red\n        create|name|handles|point|description         \u2192 create|MyBlock|A1,B2|0,0|Desc\n        get_attrs|handle                              \u2192 get_attrs|A1B2C3\n        set_attrs|handle|attributes_json              \u2192 set_attrs|A1B2C3|{\"TAG\": \"value\"}\n\n        \"include\" = \"info\" (default), \"references\", or \"both\"\n        \"handles\" = comma-separated entity handles\n        \"attributes_json\" = JSON object with attribute tag -> value pairs\n\n        DEFAULTS: scale=1.0, rotation=0, layer=0, color=white, include=info\n\n        Examples:\n            list\n            info|Door|both\n            insert|Door|10,20|1.5|90\n            insert|Door|30,20|1.0|0|walls|blue\n            get_attrs|A1B2C3\n            set_attrs|A1B2C3|{\"INTENSIDAD\": \"25A\", \"POLOS\": \"4P\"}\n\n        JSON format also supported for backwards compatibility.\n\nReturns:\n    JSON result with per-operation status",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "operations": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "operations"
+     ],
+     "type": "object"
+    },
+    "name": "manage_blocks",
+    "outputSchema": {
+     "properties": {
+      "result": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "type": "object",
+     "x-fastmcp-wrap-result": true
+    }
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     }
+    },
+    "description": "Extract or export drawing data.\n\nArgs:\n    scope: What to export.\n           - \"all\": all entities in the drawing\n           - \"selected\": only currently selected entities\n    format: Output format.\n            - \"json\": return data as JSON (for analysis by the LLM)\n            - \"excel\": save to Excel file\n    filename: Excel filename (only used when format=\"excel\").\n              Default: \"[drawing_name]_data.xlsx\" (or \"drawing_data.xlsx\" if unnamed).\n              Saved to the configured output directory.\n\n\nReturns:\n    JSON result with entity data or export status\n\nExamples:\n    scope=\"all\", format=\"json\"              \u2192 extract all entities as JSON\n    scope=\"all\", format=\"excel\"             \u2192 export all to Excel\n    scope=\"selected\", format=\"json\"         \u2192 extract selected as JSON\n    scope=\"selected\", format=\"excel\", filename=\"selection.xlsx\"\n\nData columns: Handle, ObjectType, Layer, Color, Length, Area,\n              Radius, Circumference, Name",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "filename": {
+       "default": "drawing_data.xlsx",
+       "type": "string"
+      },
+      "format": {
+       "default": "json",
+       "type": "string"
+      },
+      "scope": {
+       "default": "all",
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "name": "export_data",
+    "outputSchema": {
+     "properties": {
+      "result": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "type": "object",
+     "x-fastmcp-wrap-result": true
+    }
+   }
+  ]
+ }
+}

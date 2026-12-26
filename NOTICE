@@ -1,0 +1,19 @@
+multiCAD-MCP (independent fork)
+
+This product is based on multiCAD-MCP, https://github.com/AnCode666/multiCAD-mcp,
+created by AnCode666, SVF-GFA and JardiMargalefAgusti (Agustí Jardí Margalef),
+with a contribution from webbrain-one, and licensed under the Apache License 2.0.
+It was forked at upstream commit d724ee4.
+
+The original project states that it builds upon:
+- CAD-MCP, https://github.com/daobataotie/CAD-MCP
+- Easy-MCP-AutoCAD, https://github.com/zh19980811/Easy-MCP-AutoCad
+
+Changes made in this fork (December 2026):
+- src/mcp_tools/tools/edit_ops.py (new): trim, extend, break, offset, info and
+  command operations
+- src/mcp_tools/tools/entities.py, src/mcp_tools/shorthand.py: register them
+- src/launcher.py, src/handshake.json (new), src/server.py: fast startup
+- Documentation and tests for the above
+
+This fork is not affiliated with or endorsed by the original authors.

@@ -5,9 +5,18 @@ Fast, extensible MCP server for controlling multiple CAD applications.
 
 Uses FastMCP framework for clean, decorator-based tool definition.
 Supports AutoCAD, ZWCAD, GstarCAD, and other COM-compatible CAD software.
+
+Modified in this fork; see NOTICE.
 """
 
 import sys
+
+# MCP clients time out while the imports below load, so stdio goes through a fast front.
+if __name__ == "__main__" and "--direct" not in sys.argv and not sys.stdin.isatty():
+    from launcher import main
+
+    main()
+
 import logging
 
 from fastmcp import FastMCP

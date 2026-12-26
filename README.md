@@ -9,6 +9,8 @@ Control your CAD applications with your AI assistant through the Model Context P
 
 **Documentation**: https://AnCode666.github.io/multiCAD-mcp/
 
+> **Independent fork.** Based on [multiCAD-mcp](https://github.com/AnCode666/multiCAD-mcp) by AnCode666, SVF-GFA and JardiMargalefAgusti (Apache-2.0). All credit for the original design and most of the code is theirs. This fork adds trim, extend, break, offset, info and raw command operations, and a fast startup for slow or busy PCs. See [NOTICE](NOTICE) for the full list. It is not affiliated with the original authors.
+
 ## What is multiCAD-mcp?
 
 multiCAD-mcp is an MCP server that lets you control your CAD software using AI assistants like Claude for desktop or Cursor. Whether you're drawing shapes, managing layers, automating repetitive tasks, o doing complex ones, you can do it all through text-based instructions.
@@ -227,7 +229,9 @@ Apache License 2.0 - see [LICENSE](LICENSE) file for details.
 
 ## Acknowledgments
 
-This project builds upon:
+This fork is built on [multiCAD-mcp](https://github.com/AnCode666/multiCAD-mcp) by AnCode666, SVF-GFA, JardiMargalefAgusti and its contributors.
+
+The original project builds upon:
 - [CAD-MCP](https://github.com/daobataotie/CAD-MCP)
 - [Easy-MCP-AutoCAD](https://github.com/zh19980811/Easy-MCP-AutoCad)
 
